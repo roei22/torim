@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TORIM</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-box">T</div>
+        <div class="logo-text">
+          <h1>TORIM</h1>
+          <p>מערכת תורים חכמה לספרים</p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <a href="welcome.html">בית</a>
+        <a href="login.html">כניסה / הרשמה</a>
+        <a href="booking.html">תורים פנויים</a>
+        <a href="myAppointments.html">התורים שלי</a>
+        <a href="dashBoard.html">דשבורד ספר</a>
+        <button id="authAction" type="button"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="info-pill"> פשוט,קל,עובד.</div>
+      <h2>קביעת תור בלי בלגן</h2>
+      <p>
+        הלקוח רואה לוח שנה, בוחר יום, רואה שעות פנויות, מאשר תור.
+        הספר רואה דשבורד חי עם לקוח נוכחי, טיימר, עיכוב, תורים ממתינים וזמן משוער לכל לקוח.
+      </p>
+
+      <div class="hero-actions">
+        <a class="primary-btn" href="login.html">כניסה / הרשמה</a>
+        <a class="secondary-btn" href="booking.html">לצפייה בתורים פנויים</a>
+      </div>
+    </section>
+
+    <section class="cards-grid">
+      <article class="card">
+        <h3>ללקוח</h3>
+        <p class="small-muted">לוח שנה, בחירת שעה, אישור תור, ביטול תור, תורים שלי ו ETA אישי.</p>
+      </article>
+
+      <article class="card">
+        <h3>לספר</h3>
+        <p class="small-muted">מצב ספר, לקוח בכיסא, טיימר רץ, עיכוב דינמי ורשימת ממתינים.</p>
+      </article>
+
+      <article class="card">
+        <h3>אלגוריתם</h3>
+        <p class="small-muted">ETA = remainingCurrentService + sum(servicesBeforeMe) + currentDelay.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const authAction = document.getElementById("authAction");
+      const user = JSON.parse(localStorage.getItem("torimUser") || "null");
+      const admin = localStorage.getItem("torimAdmin") === "true";
+
+      if (user || admin) {
+        authAction.textContent = "יציאה";
+        authAction.onclick = function () {
+          localStorage.removeItem("torimUser");
+          localStorage.removeItem("torimAdmin");
+          window.location.reload();
+        };
+      } else {
+        authAction.textContent = "כניסה";
+        authAction.onclick = function () {
+          window.location.href = "login.html";
+        };
+      }
+    })();
+  </script>
+</body>
+</html>

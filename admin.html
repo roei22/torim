@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="he">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Torim Admin</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Torim Admin Dashboard</h1>
+
+</header>
+
+<div class="container">
+
+<h2>לקוח בכיסא</h2>
+
+<div id="currentCustomer"></div>
+
+<button onclick="startNext()">התחל טיפול</button>
+<button onclick="finish()">סיים טיפול</button>
+
+
+<h2>תור ממתינים</h2>
+
+<div id="queue"></div>
+
+
+<h2>תורים פנויים</h2>
+
+<div id="appointments"></div>
+
+</div>
+
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+
+const socket = io()
+
+let state = {}
+
+
+/*
+טעינת נתונים
+*/
+async function load(){
+
+const res = await fetch("/api/state")
+state = await res.json()
+
+render()
+
+}
+
+load()
+
+
+/*
+עדכון בזמן אמת
+*/
+socket.on("updateData",(data)=>{
+
+state = data
+render()
+
+})
+
+
+/*
+רינדור
+*/
+function render(){
+
+renderCurrent()
+renderQueue()
+renderAppointments()
+
+}
+
+
+/*
+לקוח בכיסא
+*/
+function renderCurrent(){
+
+const div = document.getElementById("currentCustomer")
+
+if(!state.currentCustomer){
+
+div.innerHTML="אין לקוח"
+
+return
+}
+
+div.innerHTML = `
+
+${state.currentCustomer.customerName}
+<br>
+${state.currentCustomer.time}
+
+`
+
+}
+
+
+/*
+תור
+*/
+function renderQueue(){
+
+const div = document.getElementById("queue")
+
+div.innerHTML=""
+
+state.bookings.forEach((b,i)=>{
+
+div.innerHTML += `
+
+<div class="card">
+
+${i+1}. ${b.customerName}
+<br>
+${b.time}
+<br>
+זמן משוער: ${b.estimatedMinutes} דקות
+
+<button onclick="cancel(${b.id})">בטל</button>
+
+</div>
+
+`
+
+})
+
+}
+
+
+/*
+תורים פנויים
+*/
+function renderAppointments(){
+
+const div = document.getElementById("appointments")
+
+div.innerHTML=""
+
+state.appointments.forEach(a=>{
+
+div.innerHTML += `
+
+<div class="card">
+
+${a.date} ${a.time}
+
+</div>
+
+`
+
+})
+
+}
+
+
+/*
+ביטול תור
+*/
+function cancel(id){
+
+fetch("/api/cancel",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({bookingId:id})
+
+})
+
+}
+
+
+/*
+התחלת טיפול
+*/
+function startNext(){
+
+fetch("/api/start",{method:"POST"})
+
+}
+
+
+/*
+סיום טיפול
+*/
+function finish(){
+
+fetch("/api/finish",{method:"POST"})
+
+}
+
+</script>
+
+</body>
+
+</html>

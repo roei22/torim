@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TORIM Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-box">T</div>
+        <div class="logo-text">
+          <h1>TORIM</h1>
+          <p>כניסה והרשמה</p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <a href="welcome.html">בית</a>
+        <a href="booking.html">תורים פנויים</a>
+        <a href="myAppointments.html">התורים שלי</a>
+        <a href="dashBoard.html">דשבורד ספר</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="form-shell">
+      <div class="tabs">
+        <button class="tab-btn active" type="button" data-tab="customer">לקוח</button>
+        <button class="tab-btn" type="button" data-tab="admin">ספר</button>
+      </div>
+
+      <section class="form-panel active" id="customerPanel">
+        <div class="info-pill">לקוח חדש נרשם פעם אחת. אחר כך נכנס ומזמין תור.</div>
+
+        <div class="cards-grid" style="grid-template-columns: 1fr 1fr; margin-top: 0;">
+          <div class="card">
+            <h3>הרשמה</h3>
+            <div class="form-grid">
+              <div>
+                <label for="registerFullName">שם מלא</label>
+                <input id="registerFullName" type="text" placeholder="למשל איציק שמיציק" />
+              </div>
+
+              <div>
+                <label for="registerPhone">מספר טלפון</label>
+                <input id="registerPhone" type="tel" placeholder="05XXXXXXXX" />
+              </div>
+
+              <button id="registerBtn" class="primary-btn" type="button">הרשמה</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>כניסה</h3>
+            <div class="form-grid">
+              <div>
+                <label for="loginFullName">שם מלא</label>
+                <input id="loginFullName" type="text" placeholder="השם שהוזן בהרשמה" />
+              </div>
+
+              <div>
+                <label for="loginPhone">מספר טלפון</label>
+                <input id="loginPhone" type="tel" placeholder="05XXXXXXXX" />
+              </div>
+
+              <button id="loginBtn" class="primary-btn" type="button">כניסה ללקוח</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-panel" id="adminPanel">
+        <div class="info-pill">כניסת אדמין לדשבורד הספר</div>
+
+        <div class="card">
+          <h3>כניסת ספר</h3>
+          <div class="form-grid">
+            <div>
+              <label for="adminPassword">סיסמה</label>
+              <input id="adminPassword" type="password" placeholder="1234" />
+            </div>
+
+            <button id="adminLoginBtn" class="primary-btn" type="button">כניסה לדשבורד</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="termsModal">
+    <div class="modal">
+      <h3>תנאי שימוש</h3>
+      <p class="small-muted">לפני כניסה ראשונה למערכת יש לאשר את שני הסעיפים.</p>
+
+      <div class="checkbox-row">
+        <input id="smsConsent" type="checkbox" />
+        <label for="smsConsent">אני מאשר קבלת SMS בנוגע לתורים</label>
+      </div>
+
+      <div class="checkbox-row">
+        <input id="callConsent" type="checkbox" />
+        <label for="callConsent">אני מאשר יצירת קשר טלפוני במקרה הצורך</label>
+      </div>
+
+      <div class="row-actions">
+        <button id="confirmTermsBtn" class="primary-btn" type="button">אישור והמשך</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

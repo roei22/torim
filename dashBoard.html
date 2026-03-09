@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TORIM Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-box">T</div>
+        <div class="logo-text">
+          <h1>TORIM</h1>
+          <p>דשבורד ספר</p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <a href="welcome.html">בית</a>
+        <a href="booking.html">תורים פנויים</a>
+        <a href="myAppointments.html">התורים שלי</a>
+        <a href="dashBoard.html">דשבורד ספר</a>
+        <button id="authAction" type="button"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="dashboard-stats">
+      <div class="stat-box">
+        <h3>מצב ספר</h3>
+        <strong id="barberStatus">פנוי</strong>
+      </div>
+<div class="stat-box">
+  <h3>טיימר רץ</h3>
+  <strong id="currentTimer">00:00</strong>
+
+  <div style="margin-top:10px; display:flex; gap:8px; justify-content:center;">
+    <button id="startServiceBtn" class="success-btn">התחל טיפול</button>
+    <button id="finishServiceBtn" class="danger-btn">סיים טיפול</button>
+  </div>
+</div>
+
+      <div class="stat-box">
+        <h3>עיכוב נוכחי</h3>
+        <strong id="currentDelay">00:00</strong>
+      </div>
+
+      <div class="stat-box">
+        <h3>תורים ממתינים</h3>
+        <strong id="waitingCount">0</strong>
+      </div>
+    </div>
+
+    <div class="dashboard-layout">
+      <section class="card">
+        <h3>לקוח נוכחי</h3>
+        <div id="currentCustomerContainer"></div>
+      </section>
+
+      <section class="card">
+        <div class="calendar-header">
+          <h3>לוח שנה עם הזמנות</h3>
+          <span class="small-muted">ימים עם הזמנות מסומנים בכחול</span>
+        </div>
+        <div id="dashboardCalendar"></div>
+      </section>
+    </div>
+
+    <div class="dashboard-layout" style="margin-top: 18px;">
+      <section class="card">
+        <h3>תורים ממתינים</h3>
+        <div id="waitingAppointmentsContainer" class="list-stack"></div>
+      </section>
+
+      <section class="card">
+        <h3>הזמנות ליום שנבחר</h3>
+        <div id="selectedDayAppointmentsContainer" class="list-stack"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="calendar.js"></script>
+  <script src="dashBoard.js"></script>
+</body>
+</html>

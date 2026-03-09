@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TORIM Booking</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <div class="logo-box">T</div>
+        <div class="logo-text">
+          <h1>TORIM</h1>
+          <p>מסך תורים פנויים</p>
+        </div>
+      </div>
+
+      <nav class="main-nav">
+        <a href="welcome.html">בית</a>
+        <a href="booking.html">תורים פנויים</a>
+        <a href="myAppointments.html">התורים שלי</a>
+        <a href="dashBoard.html">דשבורד ספר</a>
+        <button id="authAction" type="button"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="card">
+      <h3>תורים פנויים</h3>
+      <p class="small-muted">בחר יום בלוח השנה כדי לראות שעות זמינות.</p>
+    </section>
+
+    <div class="booking-layout" style="margin-top:18px;">
+      <section class="card">
+        <div class="calendar-header">
+          <h3>בחר תאריך</h3>
+          <span class="small-muted">ימים שיש בהם תורים פנויים מסומנים בכחול</span>
+        </div>
+
+        <div class="service-options">
+          <button type="button" class="service-btn active" data-service="haircut">✂️ תספורת</button>
+          <button type="button" class="service-btn" data-service="beard">🧔 זקן</button>
+          <button type="button" class="service-btn" data-service="combo">✂️ + 🧔 תספורת + זקן</button>
+        </div>
+
+        <div id="calendar"></div>
+      </section>
+
+      <section class="card">
+        <h3>שעות זמינות</h3>
+        <div id="slotsContainer" class="slot-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal">
+      <h3>אנא אשר את התור</h3>
+      <p class="small-muted" id="confirmText"></p>
+
+      <div class="row-actions">
+        <button id="confirmBookingBtn" class="primary-btn" type="button">אישור</button>
+        <button id="cancelBookingBtn" class="secondary-btn" type="button">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>

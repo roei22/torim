@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TORIM - התורים שלי</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+<div class="header-inner">
+
+<div class="logo-wrap">
+
+<div class="logo-box">T</div>
+
+<div class="logo-text">
+<h1>TORIM</h1>
+<p>התורים שלי</p>
+</div>
+
+</div>
+
+<nav class="main-nav">
+
+<a href="welcome.html">בית</a> <a href="booking.html">תורים פנויים</a> <a href="myAppointments.html">התורים שלי</a> <a href="dashBoard.html">דשבורד ספר</a>
+
+<button id="authAction"></button>
+
+</nav>
+
+</div>
+
+</header>
+
+<main class="page">
+
+<section class="card">
+
+<h3>התורים שלי</h3>
+
+<p class="small-muted">
+כאן תראה את כל התורים שלך, סטטוס התור והזמן המשוער עד התור.
+</p>
+
+<div id="myAppointmentsContainer" class="list-stack"></div>
+
+</section>
+
+</main>
+
+<div class="modal-backdrop" id="cancelModal">
+
+<div class="modal">
+
+<h3>ביטול תור</h3>
+
+<p id="cancelText">האם ברצונך לבטל את התור?</p>
+
+<div class="row-actions">
+
+<button id="confirmCancelBtn" class="danger-btn">כן</button>
+
+<button id="closeCancelBtn" class="secondary-btn">לא</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script src="myAppointments.js"></script>
+
+</body>
+</html>
